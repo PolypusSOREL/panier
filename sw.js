@@ -2,7 +2,7 @@
 // pour qu'elle s'ouvre sans Internet (utile en magasin quand le signal est faible).
 //
 // Pour publier une nouvelle version : changer le numéro ci-dessous.
-var CACHE = 'panier-v0.1-1';
+var CACHE = 'panier-v1.0-1';
 var FILES = [
   './',
   './index.html',

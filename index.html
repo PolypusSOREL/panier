@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Panier 0.1</title>
+<title>Panier 1.0</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -21,67 +21,109 @@ body {
   padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-input { font: inherit; }
+input, select { font: inherit; color: #000; }
 
 /* En-tête fixe */
 .entete {
   position: sticky; top: 0; z-index: 10; background: #fff;
-  border-bottom: 3px solid #000; padding: calc(8px + env(safe-area-inset-top)) 12px 0;
+  border-bottom: 3px solid #000; padding: calc(8px + env(safe-area-inset-top)) 10px 0;
 }
 .titre { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .titre h1 { font-size: 28px; font-weight: 800; }
 .semaine { font-size: 16px; color: #333; text-align: right; }
-.onglets { display: flex; margin-top: 8px; }
+.onglets { display: flex; margin-top: 6px; }
 .onglets button {
-  flex: 1; padding: 12px 4px; font-size: 20px; font-weight: 700;
-  border-bottom: 5px solid transparent; color: #555;
+  flex: 1 1 auto; padding: 12px 4px; font-size: 17px; font-weight: 700;
+  border-bottom: 5px solid transparent; color: #555; white-space: nowrap;
 }
 .onglets button.actif { color: #000; border-bottom-color: #000; }
+.compte { display: inline-block; min-width: 24px; padding: 0 6px; border-radius: 12px; background: #000; color: #fff; font-size: 15px; margin-left: 2px; }
 
-/* Filtres magasins */
-.magasins { display: flex; gap: 8px; overflow-x: auto; padding: 12px; -webkit-overflow-scrolling: touch; }
-.magasins button {
-  flex: none; padding: 10px 16px; border: 2px solid #000; border-radius: 24px;
+/* Puces (magasins) */
+.puces { display: flex; gap: 8px; overflow-x: auto; padding: 12px 10px; -webkit-overflow-scrolling: touch; }
+.puces button {
+  flex: none; padding: 10px 14px; border: 2px solid #000; border-radius: 24px;
   font-size: 18px; font-weight: 600; background: #fff;
 }
-.magasins button.actif { background: #000; color: #fff; }
+.puces button.actif { background: #000; color: #fff; }
 
-.recherche { padding: 12px; }
-.recherche input {
-  width: 100%; padding: 14px 16px; font-size: 22px; border: 3px solid #000; border-radius: 12px;
-  -webkit-appearance: none; appearance: none;
+.recherche { padding: 10px; }
+.recherche input, .champ {
+  width: 100%; padding: 14px 14px; font-size: 21px; border: 3px solid #000; border-radius: 12px;
+  -webkit-appearance: none; appearance: none; background: #fff;
 }
-.aide { font-size: 17px; color: #333; padding: 0 12px 8px; }
+.aide { font-size: 17px; color: #333; padding: 0 10px 8px; }
 
 /* Sections */
 .section { margin-top: 6px; }
-.section > button.entete-section {
-  width: 100%; text-align: left; padding: 14px 12px; background: #000; color: #fff;
-  font-size: 20px; font-weight: 800; display: flex; justify-content: space-between;
+.entete-section {
+  width: 100%; text-align: left; padding: 14px 10px; background: #000; color: #fff !important;
+  font-size: 19px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px;
 }
 .section.repliee .lignes { display: none; }
 
-/* Lignes de produits */
-.ligne { border-bottom: 1px solid #bbb; }
-.ligne > button { width: 100%; text-align: left; padding: 14px 12px; display: block; }
+/* Lignes de produits (Aubaines, Comparer) */
+.ligne { border-bottom: 1px solid #bbb; display: flex; flex-wrap: wrap; align-items: stretch; }
+.ligne > .corps { flex: 1; min-width: 0; text-align: left; padding: 14px 4px 14px 10px; display: block; }
+.ligne > .ajout {
+  flex: none; width: 64px; font-size: 34px; font-weight: 700; border-left: 1px solid #ddd;
+}
+.ligne > .ajout.dedans { font-size: 26px; }
 .nom { font-size: 21px; font-weight: 600; }
-.nom .photo { font-size: 18px; margin-left: 4px; }
-.details { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 18px; }
+.photo { font-size: 18px; margin-left: 4px; }
+.details { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; font-size: 18px; }
 .mag { font-weight: 800; }
 .prix { font-weight: 800; }
 .rabais { font-weight: 800; border: 2px solid #000; border-radius: 6px; padding: 0 6px; }
 .rabais.super { background: #000; color: #fff; }
 .unitaire { color: #333; }
-.ouvert { padding: 0 12px 16px; font-size: 18px; }
-.ouvert img { display: block; max-width: 100%; max-height: 60vh; margin: 4px auto 10px; }
+.ouvert { width: 100%; padding: 0 10px 16px; font-size: 18px; }
+.ouvert img { display: block; max-width: 100%; max-height: 55vh; margin: 4px auto 10px; }
 .ouvert p { margin: 4px 0; }
 .meilleur { border-left: 8px solid #000; }
-.meilleur-etiquette { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.meilleur-etiquette { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
 
-.vide { padding: 24px 12px; font-size: 20px; }
-.bientot { padding: 24px 12px; font-size: 20px; }
+/* Gros boutons */
+.btn {
+  display: inline-block; padding: 12px 16px; border: 3px solid #000; border-radius: 12px;
+  font-size: 19px; font-weight: 700; background: #fff; text-align: center;
+}
+.btn.noir { background: #000; color: #fff; }
+.btn.plein { display: block; width: 100%; }
+.barre { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; }
+.barre .btn { flex: 1 1 auto; }
+
+/* LISTE d'épicerie */
+.resume { padding: 10px; font-size: 18px; border-bottom: 2px solid #000; }
+.resume b { font-size: 20px; }
+.conseil { margin: 10px; padding: 12px; border: 3px solid #000; border-radius: 12px; font-size: 18px; }
+.article { display: flex; align-items: stretch; border-bottom: 1px solid #bbb; min-height: 64px; }
+.article .corps { flex: 1; min-width: 0; text-align: left; padding: 12px 6px 12px 10px; }
+.article .nom { position: relative; display: inline; }
+.article.raye .nom, .article.raye .details {
+  text-decoration: line-through; text-decoration-color: #d00000; text-decoration-thickness: 3px; color: #555;
+}
+.article .cote { flex: none; display: flex; }
+.article .cote button { width: 56px; font-size: 24px; border-left: 1px solid #ddd; }
+.article .qte { font-weight: 800; }
+.etiquette { font-size: 15px; font-weight: 800; border: 2px solid #000; border-radius: 6px; padding: 0 5px; }
+.panneau { padding: 12px 10px 16px; background: #f2f2f2; border-bottom: 2px solid #000; }
+.panneau img { display: block; max-width: 100%; max-height: 50vh; margin: 0 auto 10px; }
+.panneau .rang { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
+.panneau select { padding: 10px; font-size: 19px; border: 2px solid #000; border-radius: 10px; background: #fff; }
+.qtebtn { width: 56px; height: 52px; border: 3px solid #000 !important; border-radius: 12px; font-size: 28px !important; font-weight: 800; background: #fff; }
+.qteval { font-size: 24px; font-weight: 800; min-width: 40px; text-align: center; }
+.suggestion { display: block; width: 100%; text-align: left; padding: 12px 10px; border-bottom: 1px solid #bbb; }
+.sous-titre { padding: 14px 10px 6px; font-size: 19px; font-weight: 800; }
+.base-ligne { display: flex; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid #bbb; }
+.base-ligne input[type=checkbox] { width: 30px; height: 30px; flex: none; }
+.base-ligne .nomb { flex: 1; font-size: 20px; }
+.base-ligne button { font-size: 22px; padding: 6px 10px; }
+
+.vide { padding: 24px 10px; font-size: 20px; }
+.bientot { padding: 24px 10px; font-size: 20px; }
 .bientot h2 { font-size: 24px; margin-bottom: 10px; }
-.pied { padding: 20px 12px; font-size: 15px; color: #444; }
+.pied { padding: 20px 10px; font-size: 15px; color: #444; }
 .cache { display: none !important; }
 </style>
 </head>
@@ -95,13 +137,14 @@ input { font: inherit; }
   <div class="onglets">
     <button data-onglet="aubaines" class="actif">Aubaines</button>
     <button data-onglet="comparer">Comparer</button>
+    <button data-onglet="liste">Liste<span class="compte cache" id="compte-liste"></span></button>
     <button data-onglet="plus">Menus</button>
   </div>
 </div>
 
 <!-- AUBAINES -->
 <div id="aubaines">
-  <div class="magasins" id="filtres"></div>
+  <div class="puces" id="filtres"></div>
   <div class="recherche"><input id="filtre-texte" type="search" placeholder="Filtrer (ex. poulet)" autocomplete="off" autocorrect="off"></div>
   <div id="liste-aubaines"></div>
 </div>
@@ -109,58 +152,169 @@ input { font: inherit; }
 <!-- COMPARER -->
 <div id="comparer" class="cache">
   <div class="recherche"><input id="cherche" type="search" placeholder="Chercher un produit (ex. beurre)" autocomplete="off" autocorrect="off"></div>
-  <p class="aide">Les résultats sont classés du moins cher au plus cher, au kilo ou au litre quand c'est possible.</p>
+  <p class="aide">Classés du moins cher au plus cher, au kilo ou au litre quand c'est possible. Le + ajoute à la liste.</p>
   <div id="liste-comparer"></div>
+</div>
+
+<!-- LISTE D'ÉPICERIE -->
+<div id="liste" class="cache">
+  <div class="puces" id="liste-magasins"></div>
+  <div id="liste-contenu"></div>
 </div>
 
 <!-- MENUS (à venir) -->
 <div id="plus" class="cache">
   <div class="bientot">
     <h2>Bientôt</h2>
-    <p>Menus de la semaine, recettes et liste d'épicerie dans l'ordre des rangées arrivent dans les prochaines versions.</p>
+    <p>Les menus de la semaine et les recettes arrivent dans une prochaine version.</p>
   </div>
 </div>
 
 <div class="pied" id="pied"></div>
 
 <script>
+var VERSION = '1.0';
 var DONNEES = (location.pathname.indexOf('/essai/') >= 0 ? '../' : '') + 'data/circulaires.json';
 var MAGASINS = ['Metro', 'Super C', 'Maxi', 'IGA'];
-var produits = [], magasinChoisi = 'Tous', ouverts = {};
+var MAGASINS_LISTE = MAGASINS.concat(['Autre']);
+var CLE_STOCKAGE = 'panier-donnees';
+var produits = [], parId = {}, magasinChoisi = 'Tous', ouverts = {};
+var vue = 'aubaines';
 
+// ---------- Outils ----------
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function sansAccent(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 function argent(n) { return n == null ? '' : n.toFixed(2).replace('.', ',') + '$'; }
 var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 function dateCourte(iso) { var p = iso.split('-'); return parseInt(p[2], 10) + ' ' + MOIS[parseInt(p[1], 10) - 1]; }
+function aujourdhui() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function joursAvant(iso) { var a = new Date(aujourdhui() + 'T12:00:00'), b = new Date(iso + 'T12:00:00'); return Math.round((b - a) / 86400000); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
-// Nom lisible : on garde la partie française (« BEURRE | BUTTER » -> « Beurre »)
+// Nom lisible : partie française seulement (« BEURRE | BUTTER » -> « Beurre »)
 function nomPropre(n) {
-  var s = n.split(' | ')[0].trim();
-  if (s === s.toUpperCase()) s = s.toLowerCase();
+  var s = (n || '').split(' | ')[0].trim();
+  var maj = (s.match(/[A-ZÀ-Ý]/g) || []).length, min = (s.match(/[a-zà-ÿ]/g) || []).length;
+  if (maj > 2 * min) s = s.toLowerCase().replace(/(\d)\s?ml\b/g, '$1 ml');
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
-
-function texteRecherche(p) { return sansAccent(p.nom + ' ' + (p.marque || '') + ' ' + (p.description || '')); }
-
-function correspond(p, q) {
-  if (!q) return true;
-  var t = p._t;
-  return sansAccent(q).split(/\s+/).filter(Boolean).every(function (m) { return t.indexOf(m) >= 0; });
+// Clé d'un produit pour retenir sa place en magasin : nom sans format ni accents
+function cleDe(nom) {
+  return sansAccent(nomPropre(nom)).replace(/[,(].*$/, '').replace(/\d.*$/, '').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+// ---------- Recherche ----------
+// Pertinence : 2 = le nom commence par le mot cherché (« beurre lactantia »),
+// 1 = le mot est ailleurs (« beurre d'arachide », « biscuits au beurre »), 0 = absent
+var MOTS_LIAISON = /^s?\s*(d'|de |du |des |a |au |aux |a la |et |ou )/;
+function pertinence(p, q) {
+  var mots = sansAccent(q).split(/\s+/).filter(Boolean);
+  if (!mots.length) return 2;
+  if (!mots.every(function (m) { return p._t.indexOf(m) >= 0; })) return 0;
+  var nf = p._n, phrase = mots.join(' ');
+  if (nf.indexOf(phrase) === 0) {
+    var reste = nf.slice(phrase.length);
+    // « lait » ne doit pas trouver « laitue » (mot entier, pluriel accepté)
+    if (/^[sx]?(?![a-z])/.test(reste) && !MOTS_LIAISON.test(reste)) return 2;
+  }
+  return 1;
+}
+
+// ---------- Mémoire du téléphone ----------
+var etat = { liste: [], base: [], ordre: {} };
+function charger() {
+  try { var s = localStorage.getItem(CLE_STOCKAGE); if (s) { var e = JSON.parse(s); etat.liste = e.liste || []; etat.base = e.base || []; etat.ordre = e.ordre || {}; } } catch (e) {}
+}
+function sauver() {
+  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); } catch (e) {}
+  majCompte();
+}
+function majCompte() {
+  var n = etat.liste.filter(function (a) { return !a.raye; }).length;
+  $('compte-liste').textContent = n; $('compte-liste').classList.toggle('cache', !n);
+}
+
+// ---------- Ajout à la liste ----------
+function dansListe(p) { return etat.liste.some(function (a) { return a.produitId === p.id; }); }
+function articleDepuisProduit(p) {
+  return { id: uid(), cle: cleDe(p.nom), nom: nomPropre(p.nom), magasin: p.magasin, qte: 1, raye: false,
+    produitId: p.id, prix: p.prix, regulier: p.regulier, rabais: p.rabais, unite: p.unite,
+    prix_affiche: p.prix_affiche, image: p.image, fin: p.fin, description: p.description };
+}
+function ajouterProduit(p) {
+  if (dansListe(p)) { etat.liste = etat.liste.filter(function (a) { return a.produitId !== p.id; }); }
+  else { etat.liste.push(articleDepuisProduit(p)); }
+  sauver();
+}
+function ajouterTexte(nom, magasin, qte) {
+  nom = nom.trim(); if (!nom) return;
+  var cle = cleDe(nom);
+  var deja = etat.liste.filter(function (a) { return a.cle === cle && a.magasin === magasin && !a.raye; })[0];
+  if (deja) { deja.qte += (qte || 1); }
+  else { etat.liste.push({ id: uid(), cle: cle, nom: nom.charAt(0).toUpperCase() + nom.slice(1), magasin: magasin, qte: qte || 1, raye: false }); }
+  sauver();
+}
+
+// ---------- Ordre des rangées ----------
+function rangs(m) { return etat.ordre[m] || (etat.ordre[m] = {}); }
+function rangDe(m, cle) {
+  var R = rangs(m);
+  if (R[cle]) return R[cle].r;
+  // Jamais vu dans ce magasin : à côté d'un produit semblable (même premier mot), sinon à la fin
+  var premier = cle.split(' ')[0], max = 0, voisin = null;
+  Object.keys(R).forEach(function (k) { if (R[k].r > max) max = R[k].r; if (!voisin && premier && k.split(' ')[0] === premier) voisin = k; });
+  var r = voisin ? R[voisin].r + 0.01 : max + 1;
+  R[cle] = { r: r, manuel: false, contre: 0 };
+  return r;
+}
+function articlesDuMagasin(m) {
+  return etat.liste.filter(function (a) { return a.magasin === m; })
+    .sort(function (a, b) { return rangDe(m, a.cle) - rangDe(m, b.cle); });
+}
+function deplacer(m, id, sens) {
+  var l = articlesDuMagasin(m), i = l.findIndex(function (a) { return a.id === id; }), j = i + sens;
+  if (i < 0 || j < 0 || j >= l.length) return;
+  var R = rangs(m), a = R[l[i].cle], b = R[l[j].cle];
+  var t = a.r; a.r = b.r; b.r = t;
+  if (a.r === b.r) a.r += sens * 0.001;
+  a.manuel = true; a.contre = 0;
+  sauver();
+}
+// À la fin d'une épicerie : l'ordre dans lequel on a rayé les produits ajuste leur place
+function apprendreOrdre(m) {
+  var rayes = etat.liste.filter(function (a) { return a.magasin === m && a.raye && a.rayeA; })
+    .sort(function (a, b) { return a.rayeA - b.rayeA; });
+  if (rayes.length < 3) return;
+  var R = rangs(m);
+  var valeurs = rayes.map(function (a) { return rangDe(m, a.cle); }).sort(function (x, y) { return x - y; });
+  var avant = rayes.slice().sort(function (a, b) { return R[a.cle].r - R[b.cle].r; }).map(function (a) { return a.cle; });
+  rayes.forEach(function (a, i) {
+    var info = R[a.cle], cible = valeurs[i];
+    var ecart = Math.abs(avant.indexOf(a.cle) - i);
+    if (info.manuel) {
+      // Placement manuel : on ne le remet en question que si l'écart se répète
+      if (ecart >= 2) { info.contre = (info.contre || 0) + 1; if (info.contre >= 3) { info.r = cible; info.manuel = false; info.contre = 0; } }
+      else info.contre = 0;
+    } else {
+      info.r = (info.r + 2 * cible) / 3;   // les visites récentes comptent davantage
+    }
+  });
+}
+
+// ---------- AUBAINES et COMPARER ----------
 function ligneHTML(p, extra) {
   var badge = p.rabais ? '<span class="rabais' + (p.rabais >= 40 ? ' super' : '') + '">-' + p.rabais + '%</span>' : '';
   var unit = p.prix_comparable ? '<span class="unitaire">' + argent(p.prix_comparable) + '/' + p.base_comparable + '</span>' : '';
-  var ouvert = ouverts[p.id];
+  var dedans = dansListe(p);
   var h = '<div class="ligne' + (extra && extra.meilleur ? ' meilleur' : '') + '">';
-  h += '<button data-id="' + p.id + '">';
+  h += '<button class="corps" data-id="' + p.id + '">';
   if (extra && extra.meilleur) h += '<div class="meilleur-etiquette">Meilleur prix</div>';
   h += '<div class="nom">' + esc(nomPropre(p.nom)) + (p.image ? '<span class="photo">📷</span>' : '') + '</div>';
   h += '<div class="details"><span class="mag">' + esc(p.magasin) + '</span><span class="prix">' + esc(p.prix_affiche || '') + '</span>' + badge + unit + '</div>';
-  h += '</button>';
-  if (ouvert) {
+  h += '</button><button class="ajout' + (dedans ? ' dedans' : '') + '" data-ajout="' + p.id + '" aria-label="Ajouter à la liste">' + (dedans ? '✓' : '+') + '</button>';
+  if (ouverts[p.id]) {
     h += '<div class="ouvert">';
     if (p.image) h += '<img src="' + esc(p.image) + '" alt="" loading="lazy">';
     if (p.marque) h += '<p><b>Marque :</b> ' + esc(p.marque) + '</p>';
@@ -174,49 +328,46 @@ function ligneHTML(p, extra) {
   return h + '</div>';
 }
 
-function sectionHTML(cle, titre, liste, repliee) {
+function sectionHTML(cle, titre, liste, repliee, extra) {
   if (!liste.length) return '';
   var rep = ouverts['sec-' + cle] === undefined ? repliee : !ouverts['sec-' + cle];
   return '<div class="section' + (rep ? ' repliee' : '') + '"><button class="entete-section" data-section="' + cle + '"><span>' + titre + '</span><span>' + liste.length + (rep ? ' ▸' : ' ▾') + '</span></button><div class="lignes">' +
-    liste.map(function (p) { return ligneHTML(p); }).join('') + '</div></div>';
+    liste.map(function (p, i) { return ligneHTML(p, extra ? extra(p, i) : null); }).join('') + '</div></div>';
 }
 
 function afficherAubaines() {
   var q = $('filtre-texte').value.trim();
-  var l = produits.filter(function (p) { return (magasinChoisi === 'Tous' || p.magasin === magasinChoisi) && correspond(p, q); });
+  var l = produits.filter(function (p) { return (magasinChoisi === 'Tous' || p.magasin === magasinChoisi) && pertinence(p, q) > 0; });
   var tri = function (a, b) { return (b.rabais || 0) - (a.rabais || 0); };
   var sup = l.filter(function (p) { return p.rabais >= 40; }).sort(tri);
   var bon = l.filter(function (p) { return p.rabais >= 25 && p.rabais < 40; }).sort(tri);
   var pet = l.filter(function (p) { return p.rabais && p.rabais < 25; }).sort(tri);
-  var inc = l.filter(function (p) { return !p.rabais; }).sort(function (a, b) { return nomPropre(a.nom).localeCompare(nomPropre(b.nom), 'fr'); });
+  var inc = l.filter(function (p) { return !p.rabais; }).sort(function (a, b) { return a._nom.localeCompare(b._nom, 'fr'); });
   var h = sectionHTML('super', 'Super spécial (40% et plus)', sup, false) +
     sectionHTML('bon', 'Bon rabais (25% à 39%)', bon, false) +
-    sectionHTML('petit', 'Petit rabais (moins de 25%)', pet, true) +
-    sectionHTML('inconnu', 'Rabais non indiqué', inc, true);
+    sectionHTML('petit', 'Petit rabais (moins de 25%)', pet, !q) +
+    sectionHTML('inconnu', 'Rabais non indiqué', inc, !q);
   $('liste-aubaines').innerHTML = h || '<p class="vide">Aucun produit trouvé.</p>';
 }
 
 function afficherComparer() {
   var q = $('cherche').value.trim();
   if (q.length < 2) { $('liste-comparer').innerHTML = '<p class="vide">Tape au moins 2 lettres.</p>'; return; }
-  var l = produits.filter(function (p) { return correspond(p, q); });
+  var l = produits.filter(function (p) { p._p = pertinence(p, q); return p._p > 0; });
   if (!l.length) { $('liste-comparer').innerHTML = '<p class="vide">Aucun produit en circulaire cette semaine pour « ' + esc(q) + ' ».</p>'; return; }
-  // D'abord ceux qu'on peut comparer (même base : kg ou L), du moins cher au plus cher
+  var principaux = l.filter(function (p) { return p._p === 2; });
+  var secondaires = l.filter(function (p) { return p._p === 1; });
+  if (!principaux.length) { principaux = secondaires; secondaires = []; }
   var bases = {};
-  l.forEach(function (p) { if (p.prix_comparable) bases[p.base_comparable] = (bases[p.base_comparable] || 0) + 1; });
+  principaux.forEach(function (p) { if (p.prix_comparable) bases[p.base_comparable] = (bases[p.base_comparable] || 0) + 1; });
   var base = Object.keys(bases).sort(function (a, b) { return bases[b] - bases[a]; })[0];
-  var comp = l.filter(function (p) { return p.prix_comparable && p.base_comparable === base; })
+  var comp = principaux.filter(function (p) { return p.prix_comparable && p.base_comparable === base; })
     .sort(function (a, b) { return a.prix_comparable - b.prix_comparable; });
-  var autres = l.filter(function (p) { return comp.indexOf(p) < 0; }).sort(function (a, b) { return (a.prix || 999) - (b.prix || 999); });
-  var h = '';
-  if (comp.length) {
-    h += '<div class="section"><button class="entete-section" disabled><span>Comparés au ' + (base === 'L' ? 'litre' : 'kilo') + '</span><span>' + comp.length + '</span></button><div class="lignes">' +
-      comp.map(function (p, i) { return ligneHTML(p, { meilleur: i === 0 && comp.length > 1 }); }).join('') + '</div></div>';
-  }
-  if (autres.length) {
-    h += '<div class="section"><button class="entete-section" disabled><span>' + (comp.length ? 'Autres formats' : 'Résultats') + '</span><span>' + autres.length + '</span></button><div class="lignes">' +
-      autres.map(function (p) { return ligneHTML(p); }).join('') + '</div></div>';
-  }
+  var autres = principaux.filter(function (p) { return comp.indexOf(p) < 0; }).sort(function (a, b) { return (a.prix || 999) - (b.prix || 999); });
+  secondaires.sort(function (a, b) { return a._nom.localeCompare(b._nom, 'fr'); });
+  var h = sectionHTML('comp', 'Comparés au ' + (base === 'L' ? 'litre' : 'kilo'), comp, false, function (p, i) { return { meilleur: i === 0 && comp.length > 1 }; }) +
+    sectionHTML('autres', comp.length ? 'Autres formats' : 'Résultats', autres, false) +
+    sectionHTML('contient', 'Contient aussi « ' + esc(q) + ' »', secondaires, true);
   $('liste-comparer').innerHTML = h;
 }
 
@@ -226,44 +377,313 @@ function filtresHTML() {
   }).join('');
 }
 
-// Événements
-document.querySelector('.onglets').addEventListener('click', function (e) {
-  var b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('.onglets button').forEach(function (x) { x.classList.toggle('actif', x === b); });
-  ['aubaines', 'comparer', 'plus'].forEach(function (id) { $(id).classList.toggle('cache', id !== b.dataset.onglet); });
+// ---------- LISTE D'ÉPICERIE ----------
+var liste = { magasin: null, panneau: null, ordonner: false, confirmer: false, mode: null, texte: '' };
+
+function magasinsAvecArticles() { return MAGASINS_LISTE.filter(function (m) { return etat.liste.some(function (a) { return a.magasin === m; }); }); }
+
+function stats(m) {
+  var arts = etat.liste.filter(function (a) { return a.magasin === m; });
+  var total = 0, eco = 0, auPoids = 0;
+  arts.forEach(function (a) {
+    if (a.prix == null) return;
+    if (a.unite && a.unite !== 'unité') { auPoids++; return; }
+    total += a.prix * a.qte;
+    if (a.regulier && a.regulier > a.prix) eco += (a.regulier - a.prix) * a.qte;
+  });
+  return { n: arts.length, rayes: arts.filter(function (a) { return a.raye; }).length, total: total, eco: eco, auPoids: auPoids,
+    sansPrix: arts.filter(function (a) { return a.prix == null; }).length };
+}
+
+function afficherOngletsListe() {
+  $('liste-magasins').innerHTML = MAGASINS_LISTE.map(function (m) {
+    var s = stats(m); if (!s.n && m !== liste.magasin) return '';
+    return '<button class="' + (m === liste.magasin && !liste.mode ? 'actif' : '') + '" data-lmag="' + m + '">' + m + (s.n ? ' (' + (s.n - s.rayes) + ')' : '') + '</button>';
+  }).join('');
+}
+
+function afficherListe() {
+  var avec = magasinsAvecArticles();
+  if (!liste.magasin || (avec.length && avec.indexOf(liste.magasin) < 0 && !liste.mode)) liste.magasin = avec[0] || MAGASINS[0];
+  afficherOngletsListe();
+  var h = '<div class="barre">' +
+    '<button class="btn' + (liste.mode === 'ajouter' ? ' noir' : '') + '" data-action="ajouter">+ Ajouter</button>' +
+    '<button class="btn' + (liste.mode === 'base' ? ' noir' : '') + '" data-action="base">Liste de base</button>' +
+    '</div>';
+
+  if (liste.mode === 'ajouter') h += panneauAjouter();
+  else if (liste.mode === 'base') h += panneauBase();
+  else h += vueMagasin(liste.magasin);
+  $('liste-contenu').innerHTML = h;
+  if (liste.mode === 'ajouter') { var c = $('ajout-texte'); if (c && liste.focus) { c.focus(); liste.focus = false; } }
+  else liste.dernier = null;
+}
+
+function vueMagasin(m) {
+  var arts = articlesDuMagasin(m);
+  if (!etat.liste.length) return '<p class="vide">La liste est vide. Touche le + à côté d\'un produit dans Aubaines ou Comparer, ou « + Ajouter » ci-dessus.</p>';
+  if (!arts.length) return '<p class="vide">Rien à acheter au ' + esc(m) + '.</p>';
+  var s = stats(m);
+  var h = '<div class="resume"><b>' + esc(m) + '</b> · ' + s.rayes + ' / ' + s.n + ' pris';
+  if (s.total) h += '<br>Total estimé : <b>' + argent(s.total) + '</b>' + (s.auPoids ? ' + ' + s.auPoids + ' au poids' : '') + (s.sansPrix ? ' + ' + s.sansPrix + ' sans prix' : '');
+  if (s.eco) h += '<br>Économies : <b>' + argent(s.eco) + '</b>';
+  h += '</div>';
+  // Le détour vaut-il la peine?
+  var autres = magasinsAvecArticles().filter(function (x) { return x !== m && x !== 'Autre'; });
+  if (m !== 'Autre' && autres.length && s.n <= 3 && s.eco < 3 && !s.rayes) {
+    h += '<div class="conseil">Peu d\'économies au ' + esc(m) + ' cette semaine (' + argent(s.eco) + '). Tu pourrais acheter ' + (s.n > 1 ? 'ces produits' : 'ce produit') + ' ailleurs : touche ⋯ pour changer de magasin.</div>';
+  }
+  h += '<div class="barre"><button class="btn' + (liste.ordonner ? ' noir' : '') + '" data-action="ordonner">' + (liste.ordonner ? 'Terminé' : 'Changer l\'ordre') + '</button></div>';
+  arts.forEach(function (a) { h += articleHTML(a); });
+  h += '<div class="barre"><button class="btn plein' + (liste.confirmer ? ' noir' : '') + '" data-action="terminer">' +
+    (liste.confirmer ? 'Toucher encore pour confirmer' : 'Épicerie terminée au ' + esc(m)) + '</button></div>';
+  h += '<p class="aide">« Épicerie terminée » retire les produits rayés et retient l\'ordre dans lequel tu les as pris.</p>';
+  h += '<div class="barre"><button class="btn" data-action="envoyer">Envoyer la liste par message</button></div>';
+  return h;
+}
+
+function articleHTML(a) {
+  var tags = '';
+  if (a.fin) {
+    var j = joursAvant(a.fin);
+    if (j < 0) tags += ' <span class="etiquette">spécial terminé</span>';
+    else if (j <= 1) tags += ' <span class="etiquette">finit ' + (j === 0 ? 'aujourd\'hui' : JOURS[new Date(a.fin + 'T12:00:00').getDay()]) + '</span>';
+  }
+  var det = [];
+  if (a.prix_affiche) det.push('<span class="prix">' + esc(a.prix_affiche) + '</span>');
+  if (a.rabais) det.push('<span class="rabais' + (a.rabais >= 40 ? ' super' : '') + '">-' + a.rabais + '%</span>');
+  var h = '<div class="article' + (a.raye ? ' raye' : '') + '">';
+  h += '<button class="corps" data-raye="' + a.id + '"><span class="nom">' + (a.qte > 1 ? '<span class="qte">' + a.qte + ' × </span>' : '') + esc(a.nom) + '</span>' + (a.image ? '<span class="photo">📷</span>' : '') + tags +
+    (det.length ? '<div class="details">' + det.join('') + '</div>' : '') + '</button>';
+  h += '<div class="cote">';
+  if (liste.ordonner) h += '<button data-monter="' + a.id + '" aria-label="Monter">▲</button><button data-descendre="' + a.id + '" aria-label="Descendre">▼</button>';
+  else h += '<button data-panneau="' + a.id + '" aria-label="Options">⋯</button>';
+  h += '</div></div>';
+  if (liste.panneau === a.id && !liste.ordonner) h += panneauArticle(a);
+  return h;
+}
+
+function panneauArticle(a) {
+  var h = '<div class="panneau">';
+  if (a.image) h += '<img src="' + esc(a.image) + '" alt="" loading="lazy">';
+  if (a.description) h += '<p>' + esc(a.description).replace(/\n+/g, '<br>') + '</p>';
+  if (a.regulier) h += '<p>Prix régulier : ' + argent(a.regulier) + '</p>';
+  h += '<div class="rang">Quantité <button class="qtebtn" data-qte="-1" data-art="' + a.id + '">−</button><span class="qteval">' + a.qte + '</span><button class="qtebtn" data-qte="1" data-art="' + a.id + '">+</button></div>';
+  h += '<div class="rang">Magasin <select data-changer="' + a.id + '">' + MAGASINS_LISTE.map(function (m) { return '<option' + (m === a.magasin ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></div>';
+  var meilleurs = meilleursPrix(a.nom).filter(function (p) { return p.magasin !== a.magasin; }).slice(0, 2);
+  if (meilleurs.length) h += '<p><b>Ailleurs cette semaine :</b><br>' + meilleurs.map(function (p) { return esc(p.magasin) + ' : ' + esc(nomPropre(p.nom)) + ', ' + esc(p.prix_affiche || ''); }).join('<br>') + '</p>';
+  var dansBase = etat.base.some(function (b) { return b.cle === a.cle; });
+  h += '<div class="barre"><button class="btn" data-versbase="' + a.id + '"' + (dansBase ? ' disabled' : '') + '>' + (dansBase ? '✓ Dans la liste de base' : 'Ajouter à la liste de base') + '</button>' +
+    '<button class="btn" data-retirer="' + a.id + '">Retirer</button></div>';
+  return h + '</div>';
+}
+
+function meilleursPrix(nom) {
+  var q = cleDe(nom); if (q.length < 3) return [];
+  return produits.filter(function (p) { return pertinence(p, q) === 2; })
+    .sort(function (x, y) { return (x.prix_comparable || x.prix || 999) - (y.prix_comparable || y.prix || 999); });
+}
+
+function panneauAjouter() {
+  var h = '<div class="recherche"><input id="ajout-texte" class="champ" type="search" enterkeyhint="done" placeholder="Ex. lait, papier de toilette" autocomplete="off" autocorrect="off" value="' + esc(liste.texte) + '"></div>';
+  h += '<div style="padding:0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">Magasin <select id="ajout-magasin" style="padding:10px;font-size:19px;border:2px solid #000;border-radius:10px;background:#fff">' +
+    MAGASINS_LISTE.map(function (m) { return '<option' + (m === liste.magasin ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></div>';
+  h += '<div id="ajout-resultats">' + resultatsAjout() + '</div>';
+  h += '<div class="barre"><button class="btn plein" data-action="fermer">Revenir à la liste</button></div>';
+  return h;
+}
+
+function resultatsAjout() {
+  var t = liste.texte.trim(), h = '';
+  if (liste.dernier) h += '<p class="aide" style="padding-top:8px">✓ Ajouté : ' + esc(liste.dernier) + '</p>';
+  if (!t) return h + '<p class="aide" style="padding-top:10px">Tape un produit. Panier te montre s\'il est en spécial quelque part cette semaine.</p>';
+  h += '<div class="barre"><button class="btn noir plein" data-action="ajouter-texte">Ajouter « ' + esc(t) + ' »</button></div>';
+  var sugg = meilleursPrix(t).slice(0, 8);
+  if (sugg.length) {
+    h += '<div class="sous-titre">En spécial cette semaine (du moins cher au plus cher)</div>';
+    sugg.forEach(function (p) {
+      var dedans = dansListe(p);
+      h += '<button class="suggestion" data-ajout="' + p.id + '"><div class="nom">' + (dedans ? '✓ ' : '+ ') + esc(nomPropre(p.nom)) + '</div><div class="details"><span class="mag">' + esc(p.magasin) + '</span><span class="prix">' + esc(p.prix_affiche || '') + '</span>' +
+        (p.prix_comparable ? '<span class="unitaire">' + argent(p.prix_comparable) + '/' + p.base_comparable + '</span>' : '') + '</div></button>';
+    });
+  }
+  return h;
+}
+function majResultatsAjout() { var r = $('ajout-resultats'); if (r) r.innerHTML = resultatsAjout(); }
+function ajouterDepuisChamp() {
+  var m = $('ajout-magasin').value; ajouterTexte(liste.texte, m);
+  liste.dernier = liste.texte.trim() + ' (' + m + ')'; liste.texte = ''; liste.magasin = m;
+  var c = $('ajout-texte'); if (c) c.value = '';
+  majResultatsAjout(); afficherOngletsListe();
+}
+
+function panneauBase() {
+  var h = '<p class="aide" style="padding-top:6px">Ce qui revient souvent (lait, café, papier de toilette…). Coche ce qu\'il faut cette semaine, puis mets-le dans la liste.</p>';
+  if (!etat.base.length) h += '<p class="vide">La liste de base est vide. Ajoute un produit ci-dessous, ou touche ⋯ sur un produit de ta liste puis « Ajouter à la liste de base ».</p>';
+  etat.base.forEach(function (b, i) {
+    h += '<div class="base-ligne"><input type="checkbox" data-cocher="' + i + '"' + (b.coche ? ' checked' : '') + '>' +
+      '<span class="nomb">' + esc(b.nom) + '<br><small>' + esc(b.magasin) + '</small></span>' +
+      '<button data-oterbase="' + i + '" aria-label="Retirer de la liste de base">✕</button></div>';
+  });
+  if (etat.base.length) {
+    h += '<div class="barre"><button class="btn noir plein" data-action="base-vers-liste">Mettre les cochés dans la liste</button></div>';
+  }
+  h += '<div class="sous-titre">Ajouter à la liste de base</div>';
+  h += '<div class="recherche"><input id="base-texte" class="champ" type="text" placeholder="Ex. café" autocomplete="off"></div>';
+  h += '<div style="padding:0 10px;display:flex;gap:10px;align-items:center">Magasin habituel <select id="base-magasin" style="padding:10px;font-size:19px;border:2px solid #000;border-radius:10px;background:#fff">' +
+    MAGASINS_LISTE.map(function (m) { return '<option>' + m + '</option>'; }).join('') + '</select></div>';
+  h += '<div class="barre"><button class="btn" data-action="base-ajouter">Ajouter</button><button class="btn" data-action="fermer">Revenir à la liste</button></div>';
+  return h;
+}
+
+function texteListe() {
+  var lignes = ['Liste d\'épicerie (Panier)'];
+  magasinsAvecArticles().forEach(function (m) {
+    var arts = articlesDuMagasin(m).filter(function (a) { return !a.raye; });
+    if (!arts.length) return;
+    lignes.push('', m.toUpperCase());
+    arts.forEach(function (a) { lignes.push('- ' + (a.qte > 1 ? a.qte + ' × ' : '') + a.nom + (a.prix_affiche ? ' (' + a.prix_affiche + ')' : '')); });
+  });
+  return lignes.join('\n');
+}
+
+// Garder l'écran allumé pendant l'épicerie
+var verrou = null;
+function garderEcran(oui) {
+  try {
+    if (oui && 'wakeLock' in navigator && !verrou) navigator.wakeLock.request('screen').then(function (v) { verrou = v; v.addEventListener('release', function () { verrou = null; }); }).catch(function () {});
+    if (!oui && verrou) { verrou.release(); verrou = null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && vue === 'liste') garderEcran(true); });
+
+// ---------- Événements ----------
+function changerVue(v) {
+  vue = v;
+  document.querySelectorAll('.onglets button').forEach(function (x) { x.classList.toggle('actif', x.dataset.onglet === v); });
+  ['aubaines', 'comparer', 'liste', 'plus'].forEach(function (id) { $(id).classList.toggle('cache', id !== v); });
+  garderEcran(v === 'liste');
+  if (v === 'liste') afficherListe();
+  if (v === 'aubaines') afficherAubaines();
+  if (v === 'comparer') afficherComparer();
   window.scrollTo(0, 0);
+}
+document.querySelector('.onglets').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (b) changerVue(b.dataset.onglet);
 });
 $('filtres').addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   magasinChoisi = b.dataset.mag; filtresHTML(); afficherAubaines();
 });
-function clicListe(e, refaire) {
+function clicProduits(e, refaire) {
   var s = e.target.closest('[data-section]');
-  if (s) { var k = 'sec-' + s.dataset.section; var repliee = s.parentNode.classList.contains('repliee'); ouverts[k] = repliee; refaire(); return; }
-  var b = e.target.closest('button[data-id]');
+  if (s) { ouverts['sec-' + s.dataset.section] = s.parentNode.classList.contains('repliee'); refaire(); return; }
+  var a = e.target.closest('[data-ajout]');
+  if (a) { var p = parId[a.dataset.ajout]; if (p) { ajouterProduit(p); refaire(); } return; }
+  var b = e.target.closest('[data-id]');
   if (b) { ouverts[b.dataset.id] = !ouverts[b.dataset.id]; refaire(); }
 }
-$('liste-aubaines').addEventListener('click', function (e) { clicListe(e, afficherAubaines); });
-$('liste-comparer').addEventListener('click', function (e) { clicListe(e, afficherComparer); });
+$('liste-aubaines').addEventListener('click', function (e) { clicProduits(e, afficherAubaines); });
+$('liste-comparer').addEventListener('click', function (e) { clicProduits(e, afficherComparer); });
 var minuterie;
 function differe(f) { return function () { clearTimeout(minuterie); minuterie = setTimeout(f, 200); }; }
 $('filtre-texte').addEventListener('input', differe(afficherAubaines));
 $('cherche').addEventListener('input', differe(afficherComparer));
 
-// Chargement des données
+$('liste-magasins').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-lmag]'); if (!b) return;
+  liste.magasin = b.dataset.lmag; liste.mode = null; liste.panneau = null; liste.confirmer = false; afficherListe();
+});
+function trouver(id) { return etat.liste.filter(function (a) { return a.id === id; })[0]; }
+$('liste-contenu').addEventListener('click', function (e) {
+  var t = e.target, x;
+  if ((x = t.closest('[data-raye]'))) {
+    var a = trouver(x.dataset.raye); if (!a) return;
+    a.raye = !a.raye; a.rayeA = a.raye ? Date.now() : null; liste.confirmer = false; sauver(); afficherListe(); return;
+  }
+  if ((x = t.closest('[data-panneau]'))) { liste.panneau = liste.panneau === x.dataset.panneau ? null : x.dataset.panneau; afficherListe(); return; }
+  if ((x = t.closest('[data-monter]'))) { deplacer(liste.magasin, x.dataset.monter, -1); afficherListe(); return; }
+  if ((x = t.closest('[data-descendre]'))) { deplacer(liste.magasin, x.dataset.descendre, 1); afficherListe(); return; }
+  if ((x = t.closest('[data-qte]'))) { var q = trouver(x.dataset.art); if (q) { q.qte = Math.max(1, q.qte + parseInt(x.dataset.qte, 10)); sauver(); afficherListe(); } return; }
+  if ((x = t.closest('[data-retirer]'))) { etat.liste = etat.liste.filter(function (a) { return a.id !== x.dataset.retirer; }); liste.panneau = null; sauver(); afficherListe(); return; }
+  if ((x = t.closest('[data-versbase]'))) {
+    var v = trouver(x.dataset.versbase);
+    if (v && !etat.base.some(function (b) { return b.cle === v.cle; })) { etat.base.push({ cle: v.cle, nom: v.nom, magasin: v.magasin, qte: v.qte, coche: false }); sauver(); afficherListe(); }
+    return;
+  }
+  if ((x = t.closest('[data-ajout]'))) { var p = parId[x.dataset.ajout]; if (p) { ajouterProduit(p); majResultatsAjout(); afficherOngletsListe(); } return; }
+  if ((x = t.closest('[data-cocher]'))) { etat.base[+x.dataset.cocher].coche = x.checked; sauver(); return; }
+  if ((x = t.closest('[data-oterbase]'))) { etat.base.splice(+x.dataset.oterbase, 1); sauver(); afficherListe(); return; }
+  if ((x = t.closest('[data-action]'))) {
+    var act = x.dataset.action;
+    if (act === 'ajouter') { liste.mode = liste.mode === 'ajouter' ? null : 'ajouter'; liste.texte = ''; liste.focus = true; }
+    else if (act === 'base') { liste.mode = liste.mode === 'base' ? null : 'base'; }
+    else if (act === 'fermer') { liste.mode = null; }
+    else if (act === 'ordonner') { liste.ordonner = !liste.ordonner; liste.panneau = null; }
+    else if (act === 'ajouter-texte') { ajouterDepuisChamp(); return; }
+    else if (act === 'base-ajouter') {
+      var n = $('base-texte').value.trim(); if (!n) return;
+      etat.base.push({ cle: cleDe(n), nom: n.charAt(0).toUpperCase() + n.slice(1), magasin: $('base-magasin').value, qte: 1, coche: true }); sauver();
+    }
+    else if (act === 'base-vers-liste') {
+      etat.base.forEach(function (b) { if (b.coche) { ajouterTexte(b.nom, b.magasin, b.qte); b.coche = false; } });
+      sauver(); liste.mode = null;
+    }
+    else if (act === 'terminer') {
+      if (!liste.confirmer) { liste.confirmer = true; }
+      else {
+        apprendreOrdre(liste.magasin);
+        etat.liste = etat.liste.filter(function (a) { return !(a.magasin === liste.magasin && a.raye); });
+        liste.confirmer = false; liste.ordonner = false; sauver();
+      }
+    }
+    else if (act === 'envoyer') {
+      var txt = texteListe();
+      if (navigator.share) navigator.share({ text: txt }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { x.textContent = 'Liste copiée'; });
+      return;
+    }
+    afficherListe();
+  }
+});
+$('liste-contenu').addEventListener('change', function (e) {
+  var s = e.target.closest('[data-changer]');
+  if (s) { var a = trouver(s.dataset.changer); if (a) { a.magasin = s.value; liste.panneau = null; sauver(); afficherListe(); } }
+});
+$('liste-contenu').addEventListener('input', function (e) {
+  if (e.target.id === 'ajout-texte') {
+    liste.texte = e.target.value; liste.dernier = null;
+    clearTimeout(minuterie); minuterie = setTimeout(majResultatsAjout, 250);
+  }
+});
+$('liste-contenu').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'ajout-texte' && liste.texte.trim()) { e.preventDefault(); ajouterDepuisChamp(); }
+});
+
+// ---------- Démarrage ----------
+charger(); majCompte();
 fetch(DONNEES, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-  produits = d.produits.map(function (p) { p._t = texteRecherche(p); return p; });
-  var hebdo = d.circulaires.filter(function (c) { return c.fin && c.debut; });
-  var debut = hebdo.map(function (c) { return c.debut; }).sort()[0];
+  var auj = aujourdhui();
+  produits = d.produits.filter(function (p) { return !p.fin || p.fin >= auj; }).map(function (p) {
+    p._nom = nomPropre(p.nom); p._n = sansAccent(p._nom);
+    p._t = sansAccent(p.nom + ' ' + (p.marque || '') + ' ' + (p.description || ''));
+    parId[p.id] = p; return p;
+  });
+  var hebdo = d.circulaires.filter(function (c) { return c.fin && c.debut && c.fin >= auj && c.debut <= auj; });
+  if (!hebdo.length) hebdo = d.circulaires.filter(function (c) { return c.fin && c.debut; });
+  var debuts = hebdo.map(function (c) { return c.debut; }).sort();
+  var debut = debuts[Math.floor(debuts.length / 2)];
   var fins = hebdo.map(function (c) { return c.fin; }).sort();
   var fin = fins[Math.floor(fins.length / 2)];
   $('semaine').textContent = 'Du ' + dateCourte(debut) + ' au ' + dateCourte(fin);
   var maj = new Date(d.mis_a_jour);
-  $('pied').innerHTML = 'Panier 0.1 · ' + produits.length + ' produits en circulaire · mis à jour le ' + maj.toLocaleDateString('fr-CA') + '<br>Source : circulaires publiées sur Flipp. Vérifiez le prix en magasin.';
+  $('pied').innerHTML = 'Panier ' + VERSION + ' · ' + produits.length + ' produits en circulaire · mis à jour le ' + maj.toLocaleDateString('fr-CA') + '<br>Source : circulaires publiées sur Flipp. Vérifie le prix en magasin.';
   filtresHTML(); afficherAubaines();
+  if (vue === 'liste') afficherListe();
 }).catch(function () {
   $('semaine').textContent = '';
   $('liste-aubaines').innerHTML = '<p class="vide">Impossible de charger les circulaires. Vérifie ta connexion Internet.</p>';
+  filtresHTML();
 });
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -70,6 +70,17 @@ def format_produit(texte):
     return round(q * mult, 1), u, m.group(0).strip()
 
 
+def marque_propre(it):
+    """Chez Metro, le champ « brand » contient souvent la traduction anglaise : on l'ignore."""
+    b = (it.get("brand") or "").strip()
+    n = it.get("name") or ""
+    if not b:
+        return None
+    if " | " in n and b.lower() in n.split(" | ", 1)[1].lower():
+        return None
+    return b
+
+
 def normaliser(it, magasin, circulaire):
     prix = nombre(it.get("current_price") or it.get("price"))
     avant = (it.get("pre_price_text") or "").strip()
@@ -93,6 +104,10 @@ def normaliser(it, magasin, circulaire):
         unite = "100g"
     else:
         unite = "unité"
+    # « /lb 6,35$/kg » avec un prix de 6,35 : le prix affiché est en fait au kg
+    m = re.search(r"(\d+[.,]\d+)\s*\$\s*/\s*kg", apres, re.I)
+    if m and prix and abs(nombre(m.group(1)) - prix) < 0.01:
+        unite = "kg"
 
     # Prix régulier
     regulier = nombre(it.get("original_price"))
@@ -149,7 +164,7 @@ def normaliser(it, magasin, circulaire):
         "magasin": magasin,
         "circulaire": circulaire,
         "nom": (it.get("name") or "").strip(),
-        "marque": (it.get("brand") or "").strip() or None,
+        "marque": marque_propre(it),
         "description": desc or None,
         "prix": prix_unite,
         "prix_affiche": affichage.strip() or None,
@@ -168,7 +183,11 @@ def normaliser(it, magasin, circulaire):
 
 def main():
     liste = lire(f"{BASE}/flyers?locale=fr&postal_code={CODE_POSTAL}")
-    circulaires = [f for f in liste["flyers"] if f.get("merchant") in MAGASINS]
+    from datetime import timedelta
+    auj = (datetime.now(timezone.utc) - timedelta(hours=5)).date().isoformat()  # heure du Québec
+    # Circulaires des 4 magasins encore valides (on garde aussi celles qui commencent bientôt)
+    circulaires = [f for f in liste["flyers"]
+                   if f.get("merchant") in MAGASINS and (f.get("valid_to") or "9999")[:10] >= auj]
     if not circulaires:
         sys.exit("Aucune circulaire trouvée : on garde l'ancien fichier.")
 
